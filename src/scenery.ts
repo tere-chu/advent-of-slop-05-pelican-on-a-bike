@@ -120,7 +120,7 @@ export const KINDS: Record<string, Kind> = {
     draw: tileGround(1300, -42, 16, 90, '#eef2f7', '#e2e9f1'),
   },
   ema: {
-    w: 560, h: 230, layer: 'far', below: 30, joke: 'ema',
+    w: 560, h: 340, layer: 'far', below: 30, joke: 'ema',
     draw: (p) => {
       const slope = [...quad([-280, 20], [-170, -60], [-90, -175], 12), ...quad([-90, -175], [0, -205], [90, -180], 8), ...quad([90, -180], [170, -70], [280, 20], 12)];
       p.fill(slope, '#6e6670', 1, 0.8);
@@ -215,7 +215,7 @@ export const KINDS: Record<string, Kind> = {
     },
   },
   kominFar: {
-    w: 120, h: 420, layer: 'city', below: 12,
+    w: 240, h: 480, layer: 'city', below: 12,
     draw: (p) => {
       p.fill([[-15, 12], [-9, -380], [9, -380], [15, 12]], '#a99a8e', 1.1, 0.4);
       for (let i = 0; i < 4; i++) {
