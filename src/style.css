@@ -1,0 +1,128 @@
+@font-face { font-family: 'Kalam'; font-style: normal; font-weight: 400; font-display: block; src: url(./fonts/Kalam-latin-ext-4.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Kalam'; font-style: normal; font-weight: 400; font-display: block; src: url(./fonts/Kalam-latin-5.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Kalam'; font-style: normal; font-weight: 700; font-display: block; src: url(./fonts/Kalam-latin-ext-6.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Kalam'; font-style: normal; font-weight: 700; font-display: block; src: url(./fonts/Kalam-latin-7.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 900; font-display: block; src: url(./fonts/Nunito-latin-ext-8.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 900; font-display: block; src: url(./fonts/Nunito-latin-9.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --paper: #f6ecd6;
+  --ink: #2a211c;
+  --red: #b8232f;
+  --green: #0f3b2d;
+  --gold: #e2ab2f;
+  --hud-top: 46px;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0f2a22;
+  color: var(--ink);
+  font: 600 16px/1.4 Nunito, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+#app { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.paper-note, .chip, #toast, .card, #hud > * {
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgba(0,0,0,.08), 2px 4px 10px rgba(30,15,5,.35);
+}
+
+#loading {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-1.5deg);
+  padding: .7em 1.2em; font: 700 1.3rem Kalam, cursive; border-radius: 3px;
+}
+#loading .scissors { display: inline-block; animation: snip .5s ease-in-out infinite alternate; color: var(--red); }
+@keyframes snip { from { transform: rotate(-20deg); } to { transform: rotate(10deg); } }
+
+#hud {
+  position: absolute; left: 12px; top: var(--hud-top); display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap;
+  pointer-events: none; max-width: calc(100vw - 24px);
+}
+#hud > * { border-radius: 3px; padding: 4px 9px; display: flex; align-items: center; gap: 4px; }
+#hud .hearts { gap: 2px; padding: 4px 7px; min-height: 34px; transform: rotate(-1deg); }
+#hud .heart svg { width: 24px; height: 22px; display: block; }
+#hud .heart:last-child { animation: thump 1.6s ease-in-out infinite; }
+@keyframes thump { 50% { transform: scale(1.12); } }
+#hud .count { font: 700 1.15rem Kalam, cursive; transform: rotate(.8deg); }
+#hud .count .ico svg { width: 28px; height: 22px; display: block; }
+#hud .nuts .ico svg { width: 18px; height: 22px; }
+#hud .trip { flex-direction: column; align-items: stretch; gap: 2px; min-width: 170px; transform: rotate(-.6deg); }
+#hud .trip small { font: 700 .82rem Kalam, cursive; color: var(--green); line-height: 1.1; text-align: center; }
+#hud .bar { position: relative; height: 8px; background: #e2d4b4; border-radius: 4px; margin: 4px 8px 0; }
+#hud .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: repeating-linear-gradient(45deg, var(--red) 0 6px, #fff 6px 10px); border-radius: 4px; }
+#hud .fish { position: absolute; top: 50%; transform: translate(-50%, -55%) scaleX(-1); font-size: 15px; line-height: 1; }
+
+#toast {
+  position: absolute; left: 50%; top: calc(var(--hud-top) + 54px); max-width: min(560px, calc(100vw - 24px));
+  transform: translate(-50%, -30px) rotate(-1deg); opacity: 0; padding: .55em 1em;
+  font: 700 1.05rem/1.3 Kalam, cursive; text-align: center; border-radius: 3px; pointer-events: none;
+  border-left: 6px solid var(--red); transition: transform .35s cubic-bezier(.3,1.6,.5,1), opacity .25s;
+}
+#toast.on { opacity: 1; transform: translate(-50%, 0) rotate(-1deg); }
+
+#corner {
+  position: absolute; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); display: flex; gap: 6px; align-items: flex-end;
+  pointer-events: none;
+}
+#corner .sp { flex: 1; }
+.chip {
+  pointer-events: auto; border: 0; border-radius: 3px; padding: 5px 10px; font: 700 .85rem Kalam, cursive; color: var(--ink);
+  cursor: pointer; transform: rotate(-1deg); white-space: nowrap;
+}
+.chip:hover { transform: rotate(0) translateY(-1px); }
+.chip:focus-visible, .card button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.card {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-.8deg);
+  width: min(500px, calc(100vw - 28px)); max-height: calc(100dvh - 120px); overflow: auto;
+  padding: 22px 26px 14px; border-radius: 4px; text-align: center;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255,255,255,.5), transparent 40%),
+    var(--paper);
+  border: 2px dashed rgba(184,35,47,.35); outline: 8px solid var(--paper);
+}
+.card::before {
+  content: ''; position: absolute; left: 50%; top: -14px; width: 90px; height: 24px; transform: translateX(-50%) rotate(2deg);
+  background: rgba(226,171,47,.55); box-shadow: 0 1px 2px rgba(0,0,0,.15);
+}
+.card h1 { font: 700 clamp(2.4rem, 9vw, 3.6rem)/1 Kalam, cursive; color: var(--red); margin: .1em 0 .25em; text-shadow: 2px 3px 0 rgba(15,59,45,.18); }
+.card h2 { font: 700 clamp(1.8rem, 7vw, 2.4rem)/1.05 Kalam, cursive; color: var(--red); margin: .1em 0 .3em; }
+.card p { margin: .45em 0; }
+.card .kicker { font: 700 .9rem Kalam, cursive; color: var(--green); letter-spacing: .04em; margin: 0; }
+.card .how { font-size: .9rem; color: #5a4a3a; }
+.card .score { font: 700 1.05rem Kalam, cursive; color: var(--green); }
+.card .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.card button.big {
+  margin: 10px 0 4px; border: 0; padding: .45em 1.4em; font: 700 1.5rem Kalam, cursive; color: #fff; background: var(--red);
+  border-radius: 3px; cursor: pointer; box-shadow: 3px 4px 0 var(--green); transform: rotate(-1deg);
+}
+.card button.big:hover { transform: rotate(0) translateY(-2px); box-shadow: 3px 6px 0 var(--green); }
+.card button.alt { border: 2px solid var(--green); background: transparent; color: var(--green); padding: .35em .9em; font: 700 1rem Kalam, cursive; border-radius: 3px; cursor: pointer; }
+.card .credit { font-size: .72rem; color: #8a7a66; margin-top: 10px; }
+.card .credit a { color: inherit; }
+
+@media (max-width: 560px) {
+  :root { --hud-top: 40px; }
+  #hud { gap: 5px; left: 8px; }
+  #hud > * { padding: 3px 7px; }
+  #hud .heart svg { width: 19px; height: 18px; }
+  #hud .hearts { min-height: 28px; }
+  #hud .count { font-size: 1rem; }
+  #hud .trip { min-width: 0; flex: 1 1 120px; }
+  #toast { font-size: .95rem; top: calc(var(--hud-top) + 76px); }
+  .card { padding: 18px 16px 10px; top: 37%; }
+  .card .how { font-size: .82rem; }
+  .chip { font-size: .78rem; padding: 4px 8px; }
+}
+@media (max-height: 460px) {
+  .card { max-height: calc(100dvh - 70px); padding: 12px 18px 8px; }
+  .card h1 { font-size: 2.2rem; }
+  .card .how { display: none; }
+  #toast { top: calc(var(--hud-top) + 44px); }
+}
